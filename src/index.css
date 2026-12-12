@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-bg: #F4F1EA;
+    --sheet-bg: #FFFFFF;
+    --ink-crimson: #B91C1C;
+    --ink-cerulean: #0284C7;
+    --ink-royal: #1D4ED8;
+    --ink-black: #111827;
+    --ink-muted: #4B5563;
+    --sheet-border: #D6D3CD;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+  line-height: 2.65 !important;
+}
+
+.font-urdu-tight {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+  line-height: 2.25 !important;
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  line-height: 2.65 !important;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* A4 paper sheet presentation on desktop screens */
+.a4-sheet {
+  background-color: #FFFFFF;
+  border: 1px solid #DDD8CE;
+  box-shadow: 0 2px 12px rgba(24, 24, 27, 0.06);
+}
+
+/* Double-framed syllabus box matching reference PDF */
+.paper-blueprint-box {
+  border: 2px solid #1E293B;
+  outline: 1px solid #94A3B8;
+  outline-offset: -5px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .a4-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pdf-keep-with-next {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
