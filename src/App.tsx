@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { getSurahBundle, SURAH_BUNDLES } from './data/surahRegistry';
 import { AppViewMode, SurahId } from './types/notes';
 import { filterTopics, filterWords } from './utils/notesHelpers';
@@ -131,6 +132,7 @@ export default function App() {
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#F4F1EA] text-[#111827]">
+      <Analytics />
       <TopUtilityBar
         surahs={SURAH_BUNDLES}
         activeSurah={activeSurah}
